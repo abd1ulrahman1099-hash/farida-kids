@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فريدة للأطفال | Farida Kids - أزياء وأحذية الأطفال في الإمارات</title>
+  <meta name="description" content="متجر فريدة للأطفال (@farida_kids) - تشكيلة مبهجة من ملابس الأطفال القطنية، الأقمشة الفاخرة، والأحذية من حديثي الولادة حتى 12 سنة في الإمارات. شحن مجاني للطلبات فوق 250 درهم." />
+  <meta property="og:title" content="فريدة للأطفال | Farida Kids Store" />
+  <meta property="og:description" content="ملابس أطفال مريحة وعصرية بألوان مبهجة وخامات قطنية 100% من حديثي الولادة حتى 12 سنة + قسم أحذية EU 17 - EU 34. استخدم كود FARIDA10 لخصم 10%." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FFD23F" />
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farida: {
+              yellow: '#FFD23F',
+              yellowLight: '#FFF5CC',
+              coral: '#FF6B6B',
+              coralDark: '#EE5253',
+              cream: '#FFFDF7',
+              creamDark: '#F7F1E1',
+              ink: '#2D2A26',
+              muted: '#6E685F'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #FFFDF7;
+      color: #2D2A26;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: 'Cairo', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .whatsapp-pulse { animation: pulseRing 2.2s infinite; }
+  </style>
+</head>
+<body class="bg-farida-cream text-farida-ink pb-24">
+
+  <!-- Top Free Shipping & Promo Bar -->
+  <div class="bg-farida-ink text-white text-xs py-2 px-3 text-center font-cairo font-bold tracking-wide">
+    <span id="shippingBarText">🚚 شحن مجاني داخل الإمارات عند الشراء بـ <span class="text-farida-yellow">250 AED</span> أو أكثر! كود الخصم: <span class="bg-farida-coral px-1.5 py-0.5 rounded text-white">FARIDA10</span></span>
+  </div>
+
+  <!-- Sticky Header (App Portal Style) -->
+  <header class="sticky top-0 z-40 bg-gradient-to-l from-farida-coral to-[#FF8266] shadow-md">
+    <div class="max-w-3xl mx-auto px-3 pt-2.5 pb-2">
+      <!-- Top Action & Search Row -->
+      <div class="flex items-center gap-2">
+        <!-- Brand Logo Pill -->
+        <a href="#top" class="flex items-center gap-1.5 bg-farida-yellow text-farida-ink px-2.5 py-1.5 rounded-full font-cairo font-black text-sm shadow-sm shrink-0">
+          <span class="text-base">🐼</span>
+          <span>فريدة</span>
+        </a>
+
+        <!-- Search Input -->
+        <div class="flex-1 relative">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحثي عن طقم، فستان، حذاء..."
+            class="w-full bg-white text-farida-ink placeholder-gray-400 text-xs sm:text-sm rounded-full py-2 pr-9 pl-3 focus:outline-none focus:ring-2 focus:ring-farida-yellow shadow-inner"
+          />
+          <svg class="w-4 h-4 text-farida-coral absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+
+        <!-- Size Calculator Button -->
+        <button onclick="openModal('sizeCalcModal')" title="حاسبة المقاسات" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z"/>
+            <path d="M6 6v4M10 6v2M14 6v4M18 6v2"/>
+          </svg>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button onclick="openModal('wishlistModal')" class="relative bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="wishlistBadge" class="hidden absolute -top-1 -left-1 bg-farida-yellow text-farida-ink text-[10px] font-cairo font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+
+      <!-- Category Tabs Navigation (Scrolls smoothly to each main section without filtering out others) -->
+      <nav class="flex items-center gap-4 overflow-x-auto no-scrollbar pt-2.5 pb-0.5 text-white font-cairo text-xs sm:text-sm font-bold">
+        <a href="#top" class="nav-tab border-b-2 border-farida-yellow text-farida-yellow pb-1 shrink-0">الكل</a>
+        <a href="#sec-newborn" class="nav-tab hover:text-farida-yellow pb-1 shrink-0">حديثي الولادة</a>
+        <a href="#sec-boys" class="nav-tab hover:text-farida-yellow pb-1 shrink-0">أولاد</a>
+        <a href="#sec-girls" class="nav-tab hover:text-farida-yellow pb-1 shrink-0">بنات</a>
+        <a href="#sec-fabrics" class="nav-tab hover:text-farida-yellow pb-1 shrink-0">أقمشة القطن</a>
+        <a href="#sec-shoes" class="nav-tab hover:text-farida-yellow pb-1 shrink-0">أحذية EU 17-34</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-3xl mx-auto px-3 pt-3 space-y-5">
+
+    <!-- Hero Ad Banner Slider (Inspired by Reference Portal, Styled with Farida Yellow/Coral/Cream) -->
+    <section class="relative rounded-2xl overflow-hidden shadow-md bg-farida-yellow">
+      <div id="heroSlides" class="relative h-48 sm:h-60">
+        <!-- Slide 1 -->
+        <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-100 flex items-center justify-between p-5 bg-gradient-to-l from-farida-yellow via-[#FFE066] to-farida-creamDark">
+          <div class="z-10 max-w-[62%] space-y-2">
+            <span class="inline-block bg-farida-coral text-white text-[11px] font-cairo font-bold px-2.5 py-0.5 rounded-full">تشكيلة الموسم الجديد ✨</span>
+            <h1 class="text-xl sm:text-2xl font-black text-farida-ink leading-snug">أقطان ناعمة لراحة طفلك كل يوم</h1>
+            <p class="text-xs text-farida-muted font-medium">من حديثي الولادة حتى عمر 12 سنة بلمسات مبهجة</p>
+            <a href="#sec-newborn" class="inline-block bg-farida-coral hover:bg-farida-coralDark text-white font-cairo font-bold text-xs px-4 py-2 rounded-full shadow transition">تسوّقي الآن</a>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=500&q=80"
+            onerror="this.src='https://placehold.co/400x400/FFD23F/2D2A26?text=Farida+Kids'"
+            alt="تشكيلة أطفال فريدة"
+            class="w-36 h-40 sm:w-44 sm:h-48 object-cover rounded-2xl shadow-md border-2 border-white shrink-0"
+          />
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none flex items-center justify-between p-5 bg-gradient-to-l from-farida-coral via-[#FF8585] to-farida-yellowLight">
+          <div class="z-10 max-w-[62%] space-y-2 text-white">
+            <span class="inline-block bg-farida-ink text-farida-yellow text-[11px] font-cairo font-bold px-2.5 py-0.5 rounded-full">خطوات مريحة وآمنة 👟</span>
+            <h2 class="text-xl sm:text-2xl font-black leading-snug">أحذية طبية وخفيفة من EU 17 إلى EU 34</h2>
+            <p class="text-xs text-white/90 font-medium">نعل مرن مضاد للانزلاق يناسب جميع الأعمار</p>
+            <a href="#sec-shoes" class="inline-block bg-farida-yellow text-farida-ink font-cairo font-extrabold text-xs px-4 py-2 rounded-full shadow transition">استكشفي الأحذية</a>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=500&q=80"
+            onerror="this.src='https://placehold.co/400x400/FF6B6B/FFFFFF?text=Farida+Shoes'"
+            alt="أحذية أطفال فريدة"
+            class="w-36 h-40 sm:w-44 sm:h-48 object-cover rounded-2xl shadow-md border-2 border-white shrink-0"
+          />
+        </div>
+      </div>
+
+      <!-- Slider Dots -->
+      <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+        <button onclick="setSlide(0)" class="slide-dot w-5 h-1.5 rounded-full bg-farida-coral transition-all"></button>
+        <button onclick="setSlide(1)" class="slide-dot w-2 h-1.5 rounded-full bg-white/80 transition-all"></button>
+      </div>
+    </section>
+
+    <!-- Dual Value Strip (Reference Layout) -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <div onclick="openModal('sizeCalcModal')" class="cursor-pointer bg-white border border-farida-yellow/60 rounded-xl p-2.5 flex items-center gap-2.5 shadow-sm hover:shadow transition">
+        <div class="w-9 h-9 rounded-full bg-farida-yellowLight flex items-center justify-center text-lg shrink-0">📏</div>
+        <div>
+          <p class="font-cairo font-extrabold text-xs text-farida-ink">حاسبة المقاسات الذكية</p>
+          <p class="text-[11px] text-farida-muted">حددي المقاس بالسن والطول</p>
+        </div>
+      </div>
+      <div class="bg-white border border-farida-coral/30 rounded-xl p-2.5 flex items-center gap-2.5 shadow-sm">
+        <div class="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center text-lg shrink-0">🚚</div>
+        <div>
+          <p class="font-cairo font-extrabold text-xs text-farida-ink">شحن مجاني سريع</p>
+          <p class="text-[11px] text-farida-muted">للطلبات فوق <span class="font-bold text-farida-coral">250 AED</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circular Quick-Jump Category Grid (Reference Portal Style) -->
+    <section class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-100">
+      <div class="grid grid-cols-5 gap-2 text-center">
+        <a href="#sec-newborn" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-farida-yellow group-hover:scale-105 transition bg-farida-creamDark">
+            <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/FFF5CC/2D2A26?text=مواليد'" alt="حديثي الولادة" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-cairo font-bold text-[11px] text-farida-ink">حديثي الولادة</span>
+        </a>
+        <a href="#sec-boys" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-farida-coral group-hover:scale-105 transition bg-farida-creamDark">
+            <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/FFE5E5/2D2A26?text=أولاد'" alt="أولاد" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-cairo font-bold text-[11px] text-farida-ink">أولاد</span>
+        </a>
+        <a href="#sec-girls" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-farida-yellow group-hover:scale-105 transition bg-farida-creamDark">
+            <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/FFF5CC/2D2A26?text=بنات'" alt="بنات" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-cairo font-bold text-[11px] text-farida-ink">بنات</span>
+        </a>
+        <a href="#sec-fabrics" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-farida-coral group-hover:scale-105 transition bg-farida-creamDark">
+            <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/FFE5E5/2D2A26?text=أقمشة'" alt="أقمشة" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-cairo font-bold text-[11px] text-farida-ink">أقمشة قطن</span>
+        </a>
+        <a href="#sec-shoes" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-farida-yellow group-hover:scale-105 transition bg-farida-creamDark">
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/FFF5CC/2D2A26?text=أحذية'" alt="أحذية" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-cairo font-bold text-[11px] text-farida-ink">أحذية 17-34</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- All Main Sections Displayed Simultaneously Without Filtering -->
+    <div id="sectionsContainer" class="space-y-7"></div>
+
+  </main>
+
+  <!-- Direct WhatsApp Floating Action Button -->
+  <a
+    id="floatingWhatsappBtn"
+    href="https://wa.me/1004549245?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A9%20%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20(%40farida_kids)%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل معنا عبر واتساب"
+    class="whatsapp-pulse fixed bottom-20 left-4 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-cairo font-extrabold text-xs px-3.5 py-2.5 rounded-full shadow-lg border-2 border-farida-yellow transition-transform hover:scale-105"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>تواصل واتساب</span>
+  </a>
+
+  <!-- Bottom App Navigation Bar (Reference Style) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-amber-200 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 py-1.5 text-center font-cairo text-[11px] font-bold">
+      <a href="#top" class="flex flex-col items-center justify-center text-farida-coral">
+        <span class="bg-farida-coral text-white w-6 h-6 rounded-md flex items-center justify-center text-xs font-black mb-0.5">ف</span>
+        <span>المتجر</span>
+      </a>
+      <a href="#sec-fabrics" class="flex flex-col items-center justify-center text-farida-muted hover:text-farida-coral">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>الأقسام</span>
+      </a>
+      <button onclick="openModal('sizeCalcModal')" class="flex flex-col items-center justify-center text-farida-muted hover:text-farida-coral">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+        <span>المقاسات</span>
+      </button>
+      <button onclick="openModal('cartModal')" class="relative flex flex-col items-center justify-center text-farida-muted hover:text-farida-coral">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cartBadge" class="absolute top-0 right-1/4 bg-farida-coral text-white text-[10px] font-black px-1.5 rounded-full">0</span>
+        <span>الحقيبة</span>
+      </button>
+      <button onclick="openModal('wishlistModal')" class="flex flex-col items-center justify-center text-farida-muted hover:text-farida-coral">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>المفضلة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Product Details, Quality & Manufacturing Modal -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-farida-cream w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="detailBadge" class="bg-farida-yellow text-farida-ink font-cairo font-extrabold text-xs px-3 py-1 rounded-full"></span>
+        <button onclick="closeModal('productDetailModal')" class="w-8 h-8 rounded-full bg-farida-creamDark flex items-center justify-center font-bold text-farida-ink">✕</button>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden bg-white border border-amber-100">
+        <img id="detailImg" src="" alt="" class="w-full h-60 object-cover" />
+        <button id="detailWishBtn" onclick="" class="absolute top-3 left-3 bg-white/90 p-2 rounded-full shadow text-farida-coral">♥</button>
+      </div>
+
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="detailTitle" class="font-cairo font-black text-lg text-farida-ink"></h3>
+          <p id="detailSub" class="text-xs text-farida-muted"></p>
+        </div>
+        <div class="text-left shrink-0">
+          <span id="detailPrice" class="font-cairo font-black text-xl text-farida-coral"></span>
+          <span class="block text-[10px] text-farida-muted">شامل الضريبة</span>
+        </div>
+      </div>
+
+      <!-- Size Selection -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="font-cairo font-bold text-xs text-farida-ink">اختاري المقاس المناسب:</label>
+          <button onclick="closeModal('productDetailModal'); openModal('sizeCalcModal');" class="text-[11px] font-bold text-farida-coral underline">احسبي مقاس طفلك</button>
+        </div>
+        <div id="detailSizes" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Product Description, Fabric Quality & Manufacturing Specs -->
+      <div class="bg-white rounded-2xl p-3.5 border border-amber-100 space-y-2.5 text-xs">
+        <h4 class="font-cairo font-extrabold text-sm text-farida-ink border-b border-amber-100 pb-1.5">تفاصيل المنتج والجودة والتصنيع</h4>
+        <div>
+          <span class="font-cairo font-bold text-farida-coral">• الوصف والتصميم: </span>
+          <span id="detailDesc" class="text-farida-ink leading-relaxed"></span>
+        </div>
+        <div>
+          <span class="font-cairo font-bold text-farida-coral">• الخامة والنسيج: </span>
+          <span id="detailFabric" class="text-farida-ink"></span>
+        </div>
+        <div>
+          <span class="font-cairo font-bold text-farida-coral">• التصنيع والمنشأ: </span>
+          <span id="detailManufacturing" class="text-farida-ink"></span>
+        </div>
+        <div>
+          <span class="font-cairo font-bold text-farida-coral">• معايير الجودة والأمان: </span>
+          <span id="detailQuality" class="text-farida-ink"></span>
+        </div>
+        <div>
+          <span class="font-cairo font-bold text-farida-coral">• إرشادات العناية: </span>
+          <span id="detailCare" class="text-farida-ink"></span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-2.5 pt-1">
+        <button id="detailAddBtn" class="flex-1 bg-farida-coral hover:bg-farida-coralDark text-white font-cairo font-extrabold py-3 rounded-xl shadow transition">
+          أضيفي إلى الحقيبة
+        </button>
+        <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1EBE5D] text-white font-cairo font-extrabold px-4 py-3 rounded-xl shadow flex items-center justify-center gap-1.5 text-xs shrink-0">
+          <span>استفسار واتساب</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Size Calculator Modal -->
+  <div id="sizeCalcModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-farida-cream w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <h3 class="font-cairo font-black text-base text-farida-ink">📏 حاسبة مقاسات فريدة الذكية</h3>
+        <button onclick="closeModal('sizeCalcModal')" class="w-8 h-8 rounded-full bg-farida-creamDark font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-cairo font-bold mb-1">عمر الطفل (بالشهور أو السنوات):</label>
+          <select id="calcAge" class="w-full bg-white border border-amber-200 rounded-xl p-2.5 font-bold">
+            <option value="0-6m">حديث الولادة - 6 شهور</option>
+            <option value="6-18m">6 - 18 شهر</option>
+            <option value="2-4y">2 - 4 سنوات</option>
+            <option value="5-7y">5 - 7 سنوات</option>
+            <option value="8-10y">8 - 10 سنوات</option>
+            <option value="11-12y">11 - 12 سنة</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-cairo font-bold mb-1">الطول (سم):</label>
+            <input id="calcHeight" type="number" placeholder="مثال: 105" class="w-full bg-white border border-amber-200 rounded-xl p-2.5" />
+          </div>
+          <div>
+            <label class="block font-cairo font-bold mb-1">الوزن (كجم):</label>
+            <input id="calcWeight" type="number" placeholder="مثال: 17" class="w-full bg-white border border-amber-200 rounded-xl p-2.5" />
+          </div>
+        </div>
+        <button onclick="calculateSize()" class="w-full bg-farida-yellow hover:bg-amber-400 text-farida-ink font-cairo font-black py-2.5 rounded-xl shadow">
+          احسبي المقاس الأنسب الآن
+        </button>
+        <div id="calcResult" class="hidden bg-white border border-farida-coral rounded-2xl p-3.5 text-center space-y-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & UAE Checkout Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-farida-cream w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <h3 class="font-cairo font-black text-base text-farida-ink">🛍️ حقيبة التسوق</h3>
+        <button onclick="closeModal('cartModal')" class="w-8 h-8 rounded-full bg-farida-creamDark font-bold">✕</button>
+      </div>
+
+      <!-- Dynamic Free Shipping Progress -->
+      <div class="bg-farida-yellowLight rounded-xl p-3 space-y-1.5">
+        <p id="cartShippingNote" class="font-cairo font-bold text-xs text-farida-ink"></p>
+        <div class="w-full bg-white rounded-full h-2 overflow-hidden">
+          <div id="cartShippingProgress" class="bg-farida-coral h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cartItemsList" class="space-y-2.5"></div>
+
+      <!-- Promo Code -->
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="كود الخصم (جربي FARIDA10)" class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold uppercase" />
+        <button onclick="applyPromo()" class="bg-farida-ink text-farida-yellow font-cairo font-bold text-xs px-4 py-2 rounded-xl">تطبيق</button>
+      </div>
+
+      <!-- Totals -->
+      <div class="bg-white rounded-2xl p-3.5 border border-amber-100 space-y-1.5 text-xs">
+        <div class="flex justify-between"><span>المجموع الفرعي:</span><span id="subTotalText" class="font-bold">0 AED</span></div>
+        <div class="flex justify-between text-green-600"><span>الخصم:</span><span id="discountText" class="font-bold">-0 AED</span></div>
+        <div class="flex justify-between"><span>رسوم التوصيل (الإمارات):</span><span id="shippingCostText" class="font-bold">25 AED</span></div>
+        <div class="flex justify-between font-cairo font-black text-base text-farida-coral border-t border-amber-100 pt-2">
+          <span>الإجمالي النهائي:</span><span id="grandTotalText">0 AED</span>
+        </div>
+      </div>
+
+      <!-- UAE Checkout Form -->
+      <div class="space-y-2 text-xs">
+        <select id="emirateSelect" class="w-full bg-white border border-amber-200 rounded-xl p-2.5 font-bold">
+          <option value="دبي">الإمارة: دبي</option>
+          <option value="أبوظبي">الإمارة: أبوظبي</option>
+          <option value="الشارقة">الإمارة: الشارقة</option>
+          <option value="عجمان">الإمارة: عجمان</option>
+          <option value="رأس الخيمة">الإمارة: رأس الخيمة</option>
+          <option value="الفجيرة">الإمارة: الفجيرة</option>
+          <option value="أم القيوين">الإمارة: أم القيوين</option>
+        </select>
+        <input id="customerAddress" type="text" placeholder="المنطقة / رقم الشارع / رقم البناية" class="w-full bg-white border border-amber-200 rounded-xl p-2.5" />
+        <button onclick="completeCheckout()" class="w-full bg-farida-coral hover:bg-farida-coralDark text-white font-cairo font-black py-3 rounded-xl shadow text-sm">
+          تأكيد الطلب والدفع عند الاستلام
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlistModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-farida-cream w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <h3 class="font-cairo font-black text-base text-farida-ink">❤️ قائمة الأمنيات</h3>
+        <button onclick="closeModal('wishlistModal')" class="w-8 h-8 rounded-full bg-farida-creamDark font-bold">✕</button>
+      </div>
+      <div id="wishlistItemsList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-farida-ink text-white font-cairo font-bold text-xs px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // Direct WhatsApp Contact Configuration
+    const WHATSAPP_NUMBER = "1004549245";
+
+    const SECTIONS = [
+      { id: "sec-newborn", title: "حديثي الولادة (0 - 24 شهر)", badge: "قطن عضوي 100%", key: "newborn" },
+      { id: "sec-boys", title: "ملابس الأولاد (2 - 12 سنة)", badge: "مريح وعملي", key: "boys" },
+      { id: "sec-girls", title: "ملابس البنات (2 - 12 سنة)", badge: "تصاميم مبهجة", key: "girls" },
+      { id: "sec-fabrics", title: "أقمشة فريدة الفاخرة (بالمتر)", badge: "نسيج طبيعي", key: "fabrics" },
+      { id: "sec-shoes", title: "أحذية الأطفال (EU 17 - EU 34)", badge: "نعل مرن وآمن", key: "shoes" }
+    ];
+
+    const PRODUCTS = [
+      // Newborn
+      {
+        id: "nb-1",
+        section: "newborn",
+        title: "طقم سالوبيت شمس الصباح المخطط",
+        subtitle: "قطن عضوي فائق النعومة للبشرة الحساسة",
+        price: 89,
+        badge: "الأكثر مبيعاً",
+        img: "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=80",
+        sizes: ["0-3M", "3-6M", "6-12M", "12-18M", "18-24M"],
+        desc: "سالوبيت مريح بأزرار كبس خالية من النيكل لسهولة التغيير، مصمم بقصة واسعة تمنح الرضيع حرية الحركة والنوم الهادئ.",
+        fabric: "100% قطن مصري عضوي ممشط بوزن 180 GSM فائق النعومة والتهوية.",
+        manufacturing: "خياطة مسطحة (Flatlock Seams) لمنع أي احتكاك ببشرة الطفل الرقيقة، مصنع وفق معايير ملابس الرضع الأوروبية.",
+        quality: "حاصل على شهادة OEKO-TEX Standard 100 وخالٍ تماماً من الأصباغ الضارة أو الفورمالديهايد.",
+        care: "يُغسل في الغسالة بماء فاتر (30 درجة مئوية) مع منظف لطيف للأطفال، ويُكوى على درجة حرارة منخفضة."
+      },
+      {
+        id: "nb-2",
+        section: "newborn",
+        title: "طقم استقبال حديثي الولادة 3 قطع",
+        subtitle: "بودي سوت + بنطال مريح + قبعة قطنية",
+        price: 115,
+        badge: "هدية مثالية",
+        img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=80",
+        sizes: ["0-3M", "3-6M", "6-12M", "12-18M"],
+        desc: "طقم متكامل بلون كريمي دافئ وتطريز مرجاني رقيق، مثالي لأيام الاستقبال الأولى والخروج اليومي.",
+        fabric: "قطن انترلوك مزدوج النسيج 100% يحافظ على دفء الجسم دون التسبب في التعرق.",
+        manufacturing: "تفصيل دقيق بحواف مطاطية ناعمة حول الخصر والأكمام دون ترك علامات على الجلد.",
+        quality: "ثبات ألوان عالٍ ومقاومة للانكماش حتى بعد 50 دورة غسيل.",
+        care: "يُغسل مقلوباً بماء بارد أو فاتر، ويُجفف في الظل للحفاظ على نعومة الألياف."
+      },
+      // Boys
+      {
+        id: "by-1",
+        section: "boys",
+        title: "طقم كاجوال مغامرات الحديقة للأولاد",
+        subtitle: "تيشيرت قطني أصفر + شورت جينز خفيف",
+        price: 129,
+        badge: "جديد",
+        img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+        desc: "إطلالة حيوية تجمع بين التيشيرت الأصفر المشرق وشورت الدنيم المرن بخصر مطاطي قابل للتعديل ليناسب اللعب والحركة.",
+        fabric: "التيشيرت: 100% قطن سنجل جيرسيه؛ الشورت: 98% قطن دينم خفيف + 2% إيلاستين للمرونة.",
+        manufacturing: "درزات مزدوجة مقواة عند الجيوب والخصر لتحمل الحركة المستمرة واللعب اليومي.",
+        quality: "نسيج يسمح بمرور الهواء ومقاوم للوبر مع صبغات آمنة صديقة للبيئة.",
+        care: "غسيل آلي عند 30 درجة مئوية، يُنصح بغسله مع ألوان مشابهة."
+      },
+      {
+        id: "by-2",
+        section: "boys",
+        title: "قميص كتان صيفي بياقة عصرية",
+        subtitle: "تصميم أنيق للمناسبات والنزهات",
+        price: 105,
+        badge: "خامة باردة",
+        img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+        desc: "قميص خفيف بأزرار خشبية طبيعية وأكمام قابلة للطي، يمنح طفلك مظهراً أنيقاً ومريحاً في أجواء الإمارات.",
+        fabric: "مزيج فاخر من 55% كتان طبيعي و45% قطن ناعم معالج ضد الخشونة.",
+        manufacturing: "تشطيب داخلي مخفي للخياطة لضمان ملمس ناعم طوال اليوم.",
+        quality: "أزرار مثبتة بتقنية الخياطة المتقاطعة الآمنة.",
+        care: "يُغسل بلطف بماء فاتر ويُكوى بالبخار وهو رطب قليلاً."
+      },
+      // Girls
+      {
+        id: "gr-1",
+        section: "girls",
+        title: "فستان زهور الصباح المرجاني",
+        subtitle: "فستان قطني فضفاض بكسرات ناعمة",
+        price: 139,
+        badge: "مختارات فريدة",
+        img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+        desc: "فستان بناتي مبهج بلون مرجاني مشرق وتفاصيل كشكش رقيقة على الأكتاف، مبطن بالكامل لراحة فائقة.",
+        fabric: "الطبقة الخارجية: 100% قطن بوبلين فاخر؛ البطانة الداخلية: 100% فوال قطني خفيف.",
+        manufacturing: "قصّة انسيابية تمنح حرية كاملة أثناء الجري واللعب مع سحاب خلفي مخفي لسهولة الارتداء.",
+        quality: "مختبر ضد الحساسية ومصمم بألوان ثابتة لا تبهت مع الغسيل.",
+        care: "يُغسل في الغسالة دورة لطيفة عند 30 درجة مئوية."
+      },
+      {
+        id: "gr-2",
+        section: "girls",
+        title: "طقم تنورة الشمس وتوب قطني مطرز",
+        subtitle: "قطعتان متناسقتان بألوان كريمية وصفراء",
+        price: 125,
+        badge: "عرض خاص",
+        img: "https://images.unsplash.com/photo-1476234251651-f353703a034d?auto=format&fit=crop&w=600&q=80",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+        desc: "طقم عملي وأنيق يتكون من بلوزة قطنية مطرزة يدوياً وتنورة مريحة بخصر مطاطي ناعم.",
+        fabric: "100% قطن طبيعي مغسول مسبقاً لضمان عدم الانكماش.",
+        manufacturing: "تطريز متقن مبطن من الداخل بطبقة واقية ناعمة حتى لا يلامس الجلد مباشرة.",
+        quality: "جودة عالية في التشطيب والغرز وفق مواصفات علامة فريدة.",
+        care: "يُغسل بماء فاتر ويُجفف على علاقة ملابس."
+      },
+      // Fabrics
+      {
+        id: "fb-1",
+        section: "fabrics",
+        title: "قماش بوبلين قطني مشجر - نجمة الصباح",
+        subtitle: "عرض 150 سم - مثالي لفساتين وقمصان الأطفال",
+        price: 45,
+        badge: "سعر المتر",
+        img: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=600&q=80",
+        sizes: ["1 متر", "2 متر", "3 متر", "5 متر"],
+        desc: "قماش بوبلين قطني خفيف ومتماسك برسومات طفولية مبهجة، سهل القص والخياطة للتفصيل المنزلي أو المشاغل.",
+        fabric: "100% قطن طويل التيلة بنسج محكم (130 GSM).",
+        manufacturing: "منسوج ومطبوع بتقنية الطباعة الرقمية التفاعلية الصديقة للبيئة.",
+        quality: "معتمد بمعيار OEKO-TEX الآمن لملابس الرضع والأطفال، ناعم ولا يشف.",
+        care: "يُنصح بنقع القماش في ماء فاتر قبل التفصيل، ويُغسل عند 30-40 درجة مئوية."
+      },
+      {
+        id: "fb-2",
+        section: "fabrics",
+        title: "قماش موسلين قطني مزدوج (Double Gauze)",
+        subtitle: "عرض 140 سم - مثالي للمهادات وملابس الصيف",
+        price: 55,
+        badge: "الأكثر طلباً",
+        img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
+        sizes: ["1 متر", "2 متر", "3 متر", "5 متر"],
+        desc: "نسيج موسلين من طبقتين متلاحمتين بملمس غيمي فائق النعومة والتهوية، يزداد نعومة مع كل غسلة.",
+        fabric: "100% قطن طبيعي عضوي غير مبيض كيميائياً.",
+        manufacturing: "نسج مزدوج مسامي يسمح بتنظيم حرارة جسم الطفل بشكل طبيعي.",
+        quality: "خالٍ من المواد الكيميائية القاسية ومناسب لأشد أنواع البشرة حساسية.",
+        care: "غسيل لطيف بماء فاتر دون استخدام مبيضات الكلور."
+      },
+      // Shoes EU 17 - EU 34
+      {
+        id: "sh-1",
+        section: "shoes",
+        title: "حذاء خطواتي الأولى المرن (EU 17 - EU 24)",
+        subtitle: "شريط لاصق سهل الإغلاق ونعل مطاطي مانع للانزلاق",
+        price: 95,
+        badge: "EU 17 - 24",
+        img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80",
+        sizes: ["EU 17", "EU 18", "EU 19", "EU 20", "EU 21", "EU 22", "EU 23", "EU 24"],
+        desc: "حذاء مصمم خصيصاً لدعم توازن الطفل في خطواته الأولى بمقدمة واسعة تسمح بحرية أصابع القدم.",
+        fabric: "جزء علوي من القطن الشبكي المسامي مع بطانة داخلية من الجلد الطبيعي الناعم.",
+        manufacturing: "نعل خارجي من المطاط الطبيعي فائق المرونة قابل للانثناء بزاوية 180 درجة مع حركة القدم.",
+        quality: "دعامة كعب مبطنة لحماية الكاحل ومقاومة ممتازة للانزلاق على الأرضيات الملساء.",
+        care: "يُمسح بقطعة قماش مبللة ويُترك ليجف في الهواء الطلق بعيداً عن الشمس المباشرة."
+      },
+      {
+        id: "sh-2",
+        section: "shoes",
+        title: "سنيكرز فريدة الرياضي المضيء (EU 25 - EU 34)",
+        subtitle: "خفيف الوزن للغاية للمدرسة والنادي",
+        price: 119,
+        badge: "EU 25 - 34",
+        img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80",
+        sizes: ["EU 25", "EU 26", "EU 27", "EU 28", "EU 29", "EU 30", "EU 31", "EU 32", "EU 33", "EU 34"],
+        desc: "حذاء رياضي عصري بألوان الأصفر والمرجاني مع وسادة داخلية طبية تمتص الصدمات أثناء الجري والقفز.",
+        fabric: "نسيج شبكي ثلاثي الأبعاد يسمح بتهوية القدم مع تقويات جلدية صناعية عند المقدمة.",
+        manufacturing: "نعل EVA خفيف الوزن مدمج بطبقة مطاطية سفلية مقاومة للتآكل.",
+        quality: "تصميم تشريحي يدعم قوس القدم ويقلل الإجهاد طوال اليوم الدراسي.",
+        care: "تُنزع الفرشة الداخلية وتُنظف بلطف، ويُمسح السطح الخارجي بفرشاة ناعمة."
+      }
+    ];
+
+    let cart = [];
+    let wishlist = [];
+    let discountRate = 0;
+    let selectedDetailSize = "";
+    let currentSlide = 0;
+
+    // Render all main sections without filtering out any category
+    function renderAllSections(filterQuery = "") {
+      const container = document.getElementById("sectionsContainer");
+      const q = filterQuery.trim().toLowerCase();
+      container.innerHTML = "";
+
+      SECTIONS.forEach(sec => {
+        const items = PRODUCTS.filter(p => {
+          const inSec = p.section === sec.key;
+          if (!q) return inSec;
+          return inSec && (
+            p.title.toLowerCase().includes(q) ||
+            p.subtitle.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q)
+          );
+        });
+
+        if (items.length === 0) return;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.id = sec.id;
+        sectionEl.className = "scroll-mt-28 space-y-3";
+
+        sectionEl.innerHTML = `
+          <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-2xl border-r-4 border-farida-coral shadow-xs">
+            <div class="flex items-center gap-2">
+              <h2 class="font-cairo font-black text-base sm:text-lg text-farida-ink">${sec.title}</h2>
+              <span class="bg-farida-yellowLight text-farida-ink font-cairo font-bold text-[10px] px-2 py-0.5 rounded-full">${sec.badge}</span>
+            </div>
+            <span class="text-xs font-bold text-farida-muted">${items.length} منتجات</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${items.map(p => {
+              const wished = wishlist.includes(p.id);
+              return `
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-100 flex flex-col justify-between hover:shadow-md transition">
+                  <div onclick="openProductDetail('${p.id}')" class="cursor-pointer">
+                    <div class="relative h-40 sm:h-44 bg-farida-creamDark overflow-hidden">
+                      <img
+                        src="${p.img}"
+                        onerror="this.src='https://placehold.co/400x400/FFF5CC/2D2A26?text=Farida+Kids'"
+                        alt="${p.title}"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-300"
+                      />
+                      <span class="absolute top-2 right-2 bg-farida-yellow text-farida-ink font-cairo font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-xs">${p.badge}</span>
+                      <button
+                        onclick="event.stopPropagation(); toggleWishlist('${p.id}')"
+                        class="absolute top-2 left-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow text-sm ${wished ? 'text-farida-coral' : 'text-gray-400'}"
+                        aria-label="إضافة للمفضلة"
+                      >♥</button>
+                    </div>
+                    <div class="p-2.5 space-y-1">
+                      <h3 class="font-cairo font-extrabold text-xs sm:text-sm text-farida-ink line-clamp-1">${p.title}</h3>
+                      <p class="text-[11px] text-farida-muted line-clamp-1">${p.subtitle}</p>
+                      <div class="flex flex-wrap gap-1 pt-0.5">
+                        ${p.sizes.slice(0, 3).map(s => `<span class="text-[10px] bg-farida-creamDark px-1.5 py-0.5 rounded font-bold text-farida-muted">${s}</span>`).join("")}
+                        ${p.sizes.length > 3 ? `<span class="text-[10px] text-farida-coral font-bold">+${p.sizes.length - 3}</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="px-2.5 pb-2.5 pt-1 flex items-center justify-between border-t border-amber-50">
+                    <span class="font-cairo font-black text-sm text-farida-coral">${p.price} <small class="text-[10px]">AED</small></span>
+                    <button
+                      onclick="openProductDetail('${p.id}')"
+                      class="bg-farida-coral hover:bg-farida-coralDark text-white font-cairo font-bold text-[11px] px-2.5 py-1.5 rounded-xl transition"
+                    >
+                      التفاصيل والمقاس
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.appendChild(sectionEl);
+      });
+    }
+
+    function openProductDetail(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      selectedDetailSize = p.sizes[0];
+      document.getElementById("detailBadge").textContent = p.badge;
+      const imgEl = document.getElementById("detailImg");
+      imgEl.src = p.img;
+      imgEl.onerror = () => { imgEl.src = "https://placehold.co/500x400/FFF5CC/2D2A26?text=Farida+Kids"; };
+      document.getElementById("detailTitle").textContent = p.title;
+      document.getElementById("detailSub").textContent = p.subtitle;
+      document.getElementById("detailPrice").textContent = `${p.price} AED`;
+      document.getElementById("detailDesc").textContent = p.desc;
+      document.getElementById("detailFabric").textContent = p.fabric;
+      document.getElementById("detailManufacturing").textContent = p.manufacturing;
+      document.getElementById("detailQuality").textContent = p.quality;
+      document.getElementById("detailCare").textContent = p.care;
+
+      renderDetailSizes(p);
+      updateDetailWhatsappLink(p);
+
+      document.getElementById("detailWishBtn").onclick = () => {
+        toggleWishlist(p.id);
+        showToast("تم تحديث قائمة الأمنيات ❤️");
+      };
+
+      document.getElementById("detailAddBtn").onclick = () => {
+        addToCart(p.id, selectedDetailSize);
+        closeModal("productDetailModal");
+      };
+
+      openModal("productDetailModal");
+    }
+
+    function renderDetailSizes(product) {
+      const sizesBox = document.getElementById("detailSizes");
+      sizesBox.innerHTML = product.sizes.map(size => {
+        const active = size === selectedDetailSize;
+        return `
+          <button
+            onclick="selectSize('${product.id}', '${size}')"
+            class="px-3 py-1.5 rounded-xl font-cairo font-bold text-xs border transition ${
+              active
+                ? 'bg-farida-yellow border-farida-coral text-farida-ink shadow-xs'
+                : 'bg-white border-amber-200 text-farida-muted hover:border-farida-coral'
+            }"
+          >${size}</button>
+        `;
+      }).join("");
+    }
+
+    function selectSize(productId, size) {
+      selectedDetailSize = size;
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (p) {
+        renderDetailSizes(p);
+        updateDetailWhatsappLink(p);
+      }
+    }
+
+    function updateDetailWhatsappLink(product) {
+      const msg = `مرحباً متجر فريدة للأطفال (@farida_kids)، أرغب في الاستفسار عن: ${product.title} - المقاس: ${selectedDetailSize} (${product.price} AED).`;
+      document.getElementById("detailWhatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function addToCart(productId, size) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const existing = cart.find(c => c.id === productId && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, title: p.title, price: p.price, img: p.img, size, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة "${p.title}" (${size}) إلى الحقيبة 🛍️`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (code === "FARIDA10") {
+        discountRate = 0.10;
+        showToast("تم تفعيل كود الخصم FARIDA10 (خصم 10%) 🎉");
+      } else {
+        discountRate = 0;
+        showToast("كود غير صحيح، جربي FARIDA10");
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+
+      const listEl = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-farida-muted py-6">حقيبة التسوق فارغة حالياً، اختاري ما يعجبك لطفلك!</p>`;
+      } else {
+        listEl.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between bg-white p-2.5 rounded-2xl border border-amber-100 gap-2">
+            <img src="${item.img}" onerror="this.src='https://placehold.co/100x100/FFF5CC/2D2A26?text=Farida'" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="font-cairo font-bold text-xs truncate">${item.title}</p>
+              <p class="text-[11px] text-farida-muted">المقاس: <span class="font-bold text-farida-ink">${item.size}</span> • ${item.price} AED</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-farida-creamDark font-bold text-xs">-</button>
+              <span class="font-cairo font-bold text-xs w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-farida-yellow font-bold text-xs">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = Math.round(subTotal * discountRate);
+      const afterDiscount = subTotal - discount;
+      const freeShippingTarget = 250;
+      const shipping = afterDiscount === 0 ? 0 : (afterDiscount >= freeShippingTarget ? 0 : 25);
+      const grandTotal = afterDiscount + shipping;
+
+      document.getElementById("subTotalText").textContent = `${subTotal} AED`;
+      document.getElementById("discountText").textContent = `-${discount} AED`;
+      document.getElementById("shippingCostText").textContent = shipping === 0 && afterDiscount > 0 ? "مجاني 🎉" : `${shipping} AED`;
+      document.getElementById("grandTotalText").textContent = `${grandTotal} AED`;
+
+      const pct = Math.min(100, Math.round((afterDiscount / freeShippingTarget) * 100));
+      document.getElementById("cartShippingProgress").style.width = `${pct}%`;
+      if (afterDiscount >= freeShippingTarget) {
+        document.getElementById("cartShippingNote").textContent = "🎉 مبروك! حصلتِ على شحن مجاني داخل الإمارات!";
+      } else {
+        const rem = freeShippingTarget - afterDiscount;
+        document.getElementById("cartShippingNote").textContent = `أضيفي منتجات بقيمة ${rem} AED للحصول على شحن مجاني!`;
+      }
+    }
+
+    function completeCheckout() {
+      if (cart.length === 0) {
+        showToast("أضيفي منتجات للحقيبة أولاً 🛍️");
+        return;
+      }
+      const emirate = document.getElementById("emirateSelect").value;
+      const address = document.getElementById("customerAddress").value.trim();
+      if (!address) {
+        showToast("يرجى إدخال تفاصيل العنوان للتوصيل 📍");
+        return;
+      }
+      cart = [];
+      discountRate = 0;
+      updateCartUI();
+      closeModal("cartModal");
+      showToast(`تم استلام طلبك بنجاح! التوصيل إلى ${emirate} خلال 24-48 ساعة 🚚✨`);
+    }
+
+    function toggleWishlist(productId) {
+      const idx = wishlist.indexOf(productId);
+      if (idx === -1) {
+        wishlist.push(productId);
+        showToast("تمت الإضافة إلى قائمة الأمنيات ❤️");
+      } else {
+        wishlist.splice(idx, 1);
+      }
+      const badge = document.getElementById("wishlistBadge");
+      badge.textContent = wishlist.length;
+      badge.classList.toggle("hidden", wishlist.length === 0);
+      renderAllSections(document.getElementById("searchInput").value);
+      renderWishlistModal();
+    }
+
+    function renderWishlistModal() {
+      const box = document.getElementById("wishlistItemsList");
+      if (wishlist.length === 0) {
+        box.innerHTML = `<p class="text-center text-xs text-farida-muted py-6">لا توجد منتجات في قائمة الأمنيات بعد.</p>`;
+        return;
+      }
+      box.innerHTML = wishlist.map(id => {
+        const p = PRODUCTS.find(item => item.id === id);
+        if (!p) return "";
+        return `
+          <div class="flex items-center justify-between bg-white p-2.5 rounded-2xl border border-amber-100 gap-2">
+            <img src="${p.img}" onerror="this.src='https://placehold.co/100x100/FFF5CC/2D2A26?text=Farida'" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0">
+              <p class="font-cairo font-bold text-xs truncate">${p.title}</p>
+              <p class="text-xs font-black text-farida-coral">${p.price} AED</p>
+            </div>
+            <button onclick="closeModal('wishlistModal'); openProductDetail('${p.id}')" class="bg-farida-yellow text-farida-ink font-cairo font-bold text-[11px] px-3 py-1.5 rounded-xl">اختيار المقاس</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function calculateSize() {
+      const age = document.getElementById("calcAge").value;
+      const h = parseInt(document.getElementById("calcHeight").value, 10);
+      const map = {
+        "0-6m": { cloth: "3-6M", shoe: "EU 17 - EU 18" },
+        "6-18m": { cloth: "12-18M", shoe: "EU 19 - EU 21" },
+        "2-4y": { cloth: "4-5Y", shoe: "EU 23 - EU 26" },
+        "5-7y": { cloth: "6-7Y", shoe: "EU 27 - EU 30" },
+        "8-10y": { cloth: "8-9Y", shoe: "EU 31 - EU 33" },
+        "11-12y": { cloth: "10-12Y", shoe: "EU 33 - EU 34" }
+      };
+      let rec = map[age] || { cloth: "4-5Y", shoe: "EU 25" };
+      if (!isNaN(h)) {
+        if (h < 70) rec = { cloth: "3-6M", shoe: "EU 17 - EU 18" };
+        else if (h < 86) rec = { cloth: "12-18M", shoe: "EU 19 - EU 21" };
+        else if (h < 108) rec = { cloth: "4-5Y", shoe: "EU 24 - EU 26" };
+        else if (h < 126) rec = { cloth: "6-7Y", shoe: "EU 28 - EU 30" };
+        else if (h < 142) rec = { cloth: "8-9Y", shoe: "EU 31 - EU 33" };
+        else rec = { cloth: "10-12Y", shoe: "EU 33 - EU 34" };
+      }
+      const resBox = document.getElementById("calcResult");
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = `
+        <p class="font-cairo font-bold text-xs text-farida-muted">المقاس المقترح لطفلك:</p>
+        <p class="font-cairo font-black text-base text-farida-coral">الملابس: ${rec.cloth} | الأحذية: ${rec.shoe}</p>
+      `;
+    }
+
+    function handleSearch(val) {
+      renderAllSections(val);
+    }
+
+    function openModal(id) {
+      if (id === "wishlistModal") renderWishlistModal();
+      if (id === "cartModal") updateCartUI();
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function setSlide(index) {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".slide-dot");
+      slides.forEach((s, i) => {
+        s.classList.toggle("opacity-100", i === index);
+        s.classList.toggle("opacity-0", i !== index);
+        s.classList.toggle("pointer-events-none", i !== index);
+      });
+      dots.forEach((d, i) => {
+        d.className = i === index
+          ? "slide-dot w-5 h-1.5 rounded-full bg-farida-coral transition-all"
+          : "slide-dot w-2 h-1.5 rounded-full bg-white/80 transition-all";
+      });
+      currentSlide = index;
+    }
+
+    setInterval(() => setSlide((currentSlide + 1) % 2), 4500);
+
+    // Initialize Storefront
+    renderAllSections();
+    updateCartUI();
+  </script>
+</body>
+</html>
